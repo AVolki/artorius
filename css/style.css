@@ -1,0 +1,609 @@
+/* ─────────────────────────────────────────────
+   1. DESIGN TOKENS
+───────────────────────────────────────────── */
+:root {
+  --color-bg-primary:     #f4f4f5;
+  --color-bg-secondary:   #f9f9fb;
+  --color-text-primary:   #0a0a0a;
+  --color-text-secondary: #737373;
+  --color-border:         rgba(0,0,0,0.08);
+  --color-border-active:  rgba(0,0,0,0.18);
+  --color-grid-line:      rgba(0,0,0,0.06);
+  --glass-bg:             rgba(0,0,0,0.72);
+  --glass-bg-dense:       rgba(0,0,0,0.86);
+  --glass-blur:           blur(20px);
+  --glass-border:         1px solid rgba(0,0,0,0.08);
+  --glass-text:           #ffffff;
+
+  --space-xs:  8px;
+  --space-sm:  16px;
+  --space-md:  32px;
+  --space-lg:  64px;
+  --space-xl:  120px;
+  --space-xxl: 180px;
+
+  --font-system: 'Inter', 'Geist', system-ui, sans-serif;
+
+  --ease-mass:     cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-slow: 900ms;
+  --duration-mid:  600ms;
+  --duration-fast: 400ms;
+}
+
+/* ─────────────────────────────────────────────
+   2. RESET
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────────
+   3. BASE
+───────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-system);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   4. CONTAINER
+───────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+/* ─────────────────────────────────────────────
+   5. SECTION — increased air density
+───────────────────────────────────────────── */
+.section {
+  width: 100%;
+  padding-block: var(--space-xxl);
+  position: relative;
+}
+
+/* Alternating surface backgrounds */
+#hero     { background: var(--color-bg-primary); }
+#about    { background: var(--color-bg-secondary); }
+#services { background: var(--color-bg-primary); }
+#approach { background: var(--color-bg-secondary); }
+#contact  { background: var(--color-bg-primary); }
+
+/* ─────────────────────────────────────────────
+   6. TYPOGRAPHY
+───────────────────────────────────────────── */
+.display {
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  max-width: 900px;
+  margin-block: var(--space-sm) var(--space-md);
+}
+
+.heading-1 {
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  margin-block: var(--space-xs) var(--space-sm);
+}
+
+.heading-2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+  margin-block: var(--space-xs) var(--space-xs);
+  transition: transform var(--duration-mid) var(--ease-mass);
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.body-text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+  max-width: 680px;
+  margin-bottom: var(--space-sm);
+}
+
+.secondary-text {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  max-width: 620px;
+  margin-bottom: var(--space-sm);
+}
+
+/* ─────────────────────────────────────────────
+   7. PRELOADER — cinematic upgrade
+───────────────────────────────────────────── */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  transition: opacity var(--duration-slow) var(--ease-mass);
+}
+
+#preloader.exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#preloader-line {
+  height: 1px;
+  background: var(--color-bg-primary);
+  width: 0%;
+  transition: width var(--duration-slow) var(--ease-mass);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+#preloader-text {
+  font-family: var(--font-system);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-bg-primary);
+  opacity: 0;
+  filter: blur(10px);
+  transition:
+    opacity var(--duration-slow) var(--ease-mass),
+    filter var(--duration-slow) var(--ease-mass);
+}
+
+#preloader-text.visible {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+/* ─────────────────────────────────────────────
+   8. STUDIO LIGHT FIELD — environmental presence
+───────────────────────────────────────────── */
+#light-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+#light-field::before {
+  content: '';
+  position: absolute;
+  width: 220%;
+  height: 220%;
+  top: -60%;
+  left: -60%;
+  background: radial-gradient(
+    ellipse 45% 32% at 50% 50%,
+    rgba(255, 255, 255, 0.045) 0%,
+    transparent 62%
+  );
+  animation: studioLightDrift 52s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes studioLightDrift {
+  0%   { transform: translate(0%,   0%); }
+  20%  { transform: translate(9%,  -7%); }
+  40%  { transform: translate(-4%,  12%); }
+  60%  { transform: translate(13%,  6%); }
+  80%  { transform: translate(-9%, -5%); }
+  100% { transform: translate(5%,  -13%); }
+}
+
+/* ─────────────────────────────────────────────
+   9. NOISE TEXTURE LAYER — architectural grain
+───────────────────────────────────────────── */
+#noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 400;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ─────────────────────────────────────────────
+   10. NAVBAR — depth layer with scroll elevation
+───────────────────────────────────────────── */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(244, 244, 245, 0.82);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  border-bottom: 1px solid var(--color-border);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  transition:
+    background var(--duration-mid) var(--ease-mass),
+    backdrop-filter var(--duration-mid) var(--ease-mass),
+    -webkit-backdrop-filter var(--duration-mid) var(--ease-mass),
+    border-color var(--duration-mid) var(--ease-mass),
+    box-shadow var(--duration-mid) var(--ease-mass);
+}
+
+#navbar.scrolled {
+  background: rgba(244, 244, 245, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgba(0,0,0,0.11);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 6px 28px rgba(0,0,0,0.05);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-logo {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-mass);
+}
+
+.nav-links a:hover {
+  color: var(--color-text-primary);
+}
+
+/* ─────────────────────────────────────────────
+   11. BUTTON — GLASS with physical press
+───────────────────────────────────────────── */
+.btn-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  color: var(--glass-text);
+  border-radius: 0;
+  font-family: var(--font-system);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  transition:
+    transform 500ms var(--ease-mass),
+    background 500ms var(--ease-mass),
+    border-color 500ms var(--ease-mass);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn-glass:hover {
+  transform: translateY(-3px);
+  background: var(--glass-bg-dense);
+  border-color: rgba(0,0,0,0.18);
+}
+
+.btn-glass:active {
+  transform: translateY(-1px) scale(0.99);
+  background: var(--glass-bg-dense);
+  transition-duration: 120ms;
+}
+
+/* ─────────────────────────────────────────────
+   12. GRID OVERLAY
+───────────────────────────────────────────── */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--color-grid-line) 0px, transparent 1px),
+    repeating-linear-gradient(0deg,  var(--color-grid-line) 0px, transparent 1px);
+  background-size: 80px 80px;
+  z-index: 0;
+}
+
+#hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+#hero {
+  padding-top: calc(var(--space-xxl) + 60px);
+  padding-bottom: var(--space-xxl);
+}
+
+/* ─────────────────────────────────────────────
+   13. SERVICES GRID — attention magnet cards
+───────────────────────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-md);
+}
+
+.card {
+  padding: var(--space-md);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition:
+    transform 500ms var(--ease-mass),
+    opacity 500ms var(--ease-mass),
+    border-color 500ms var(--ease-mass),
+    box-shadow 500ms var(--ease-mass);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-active);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card:hover .heading-2 {
+  transform: translateX(3px);
+}
+
+/* Attention magnet — siblings recede on sibling hover */
+.services-grid:has(.card:hover) .card:not(:hover) {
+  opacity: 0.55;
+}
+
+.card:last-child {
+  border-right: none;
+}
+
+.card .heading-2 {
+  margin-block: var(--space-xs) var(--space-xs);
+}
+
+.card .secondary-text {
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────────────
+   14. CONTACT FORM
+───────────────────────────────────────────── */
+#contact-form {
+  display: flex;
+  gap: 0;
+  margin-top: var(--space-md);
+  max-width: 560px;
+  border: 1px solid var(--color-border);
+}
+
+#contact-form input {
+  flex: 1;
+  font-family: var(--font-system);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: var(--space-xs) var(--space-sm);
+  min-width: 0;
+  transition: background var(--duration-fast) var(--ease-mass);
+}
+
+#contact-form input:focus {
+  background: rgba(0,0,0,0.02);
+}
+
+#contact-form input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+#contact-form .btn-glass {
+  flex-shrink: 0;
+  border: none;
+  border-left: var(--glass-border);
+}
+
+/* ─────────────────────────────────────────────
+   15. FORM CONFIRMATION
+───────────────────────────────────────────── */
+.form-confirmation {
+  margin-top: var(--space-md);
+  max-width: 560px;
+  animation: confirmationSettle 700ms var(--ease-mass) both;
+}
+
+@keyframes confirmationSettle {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.form-confirmation .label {
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+/* ─────────────────────────────────────────────
+   16. FOOTER
+───────────────────────────────────────────── */
+#footer {
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-lg);
+}
+
+#footer .container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+#footer .label {
+  margin-bottom: 0;
+  margin-top: var(--space-sm);
+  color: var(--color-text-primary);
+}
+
+#footer .secondary-text {
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────────────
+   17. REVEAL 2.0 — premium settle motion
+───────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(6px);
+  transition:
+    opacity 1000ms var(--ease-mass),
+    transform 1000ms var(--ease-mass),
+    filter 750ms var(--ease-mass);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+/* Staggered delays — heavier cadence for premium feel */
+[data-delay="1"] { transition-delay: 0ms; }
+[data-delay="2"] { transition-delay: 120ms; }
+[data-delay="3"] { transition-delay: 240ms; }
+[data-delay="4"] { transition-delay: 360ms; }
+
+/* ─────────────────────────────────────────────
+   18. RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    border-right: none;
+  }
+
+  /* Disable sibling fade on touch — no reliable hover */
+  .services-grid:has(.card:hover) .card:not(:hover) {
+    opacity: 1;
+  }
+
+  #contact-form {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  #contact-form .btn-glass {
+    border-left: none;
+    border-top: var(--glass-border);
+    width: 100%;
+    padding-block: var(--space-xs);
+  }
+
+  .display {
+    font-size: clamp(32px, 10vw, 56px);
+  }
+
+  .section {
+    padding-block: var(--space-xl);
+  }
+
+  #hero {
+    padding-top: calc(var(--space-xl) + 60px);
+    padding-bottom: var(--space-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-inline: var(--space-sm);
+  }
+}
+
+/* Disable light drift on reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #light-field::before {
+    animation: none;
+  }
+
+  .reveal {
+    transition-duration: 400ms;
+    filter: none;
+    transform: none;
+  }
+
+  .reveal.visible {
+    filter: none;
+    transform: none;
+  }
+}
